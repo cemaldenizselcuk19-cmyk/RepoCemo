@@ -163,8 +163,6 @@ window.SITE_EN = {
     'service-products.restores-the-elasticity-of-the-seals': 'Restores the elasticity of the seals and prevents oil loss.',
     'service-products.radiator-cleaner-330-ml': 'Radiator Cleaner 330 ml',
     'service-products.removes-limescale-and-rust-and-improves': 'Removes limescale and rust and improves engine cooling.',
-    'service-products.dpf-cleaning-spray-500-ml': 'DPF Cleaning Spray 500 ml',
-    'service-products.cleans-soot-from-the-filter-and': 'Cleans soot from the filter and restores the exhaust system.',
     'service-products.engine-block-crack-repair-240-ml': 'Engine Block Crack Repair 240 ml',
     'service-products.seals-micro-cracks-and-cooling-system': 'Seals micro-cracks and cooling system leaks without disassembly.',
     'service-products.alfa-force-rtv-black-silicone-225': 'Alfa Force RTV Black Silicone 225 g',
@@ -407,12 +405,6 @@ window.SITE_EN = {
     'dobavka-za-maslo-za-lpg.feature-3': '<strong>Clean Combustion:</strong> Reduces carbon deposits and sludge in the combustion chamber.',
     'dobavka-za-maslo-za-lpg.feature-4': '<strong>Reduces Oil Consumption:</strong> Improves sealing and maintains oil viscosity.',
     'dobavka-za-maslo-za-lpg.feature-5': '<strong>Longer Mileage:</strong> Extends the maintenance interval for gas-powered engines.',
-
-    // dpf-cleaning-spray.html
-    'dpf-cleaning-spray.title': '444 Diesel Particulate Filter (DPF) Cleaner Spray',
-    'dpf-cleaning-spray.description': '<p>A professional spray for fast DPF cleaning without disassembly. It penetrates deep into the filter structure, dissolving accumulated soot and ash, which restores the full capacity of the exhaust system and reduces harmful emissions.</p>',
-    'dpf-cleaning-spray.feature-1': 'Non-flammable, restores engine power, reduces fuel consumption.',
-    'dpf-cleaning-spray.usage-1': 'With a cold engine (filter below 40°C), spray through the sensor port, then perform regeneration.',
 
     // engine-block-crack-healer.html
     'engine-block-crack-healer.title': '444 Cylinder Block & Head Crack Repair',
