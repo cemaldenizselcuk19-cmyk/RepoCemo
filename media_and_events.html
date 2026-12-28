@@ -17,10 +17,24 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="css/site.css">
     <style>
-        body { background-color: #ffc107; color: #fff; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #ffc107; color: #fff; font-family: 'Montserrat', sans-serif; }
 
-        .page-header { padding: 80px 0 40px; text-align: center; border-bottom: 2px solid #ff0000; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)); background-size: cover; }
-        .page-header h1 { font-weight: 800; letter-spacing: 2px; color: #fff; text-transform: uppercase; }
+        .page-header {
+            padding: 110px 0 90px;
+            text-align: center;
+            background:
+                linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.75) 100%),
+                url('IMAGES/FuarTR3_1.webp') center 35% / cover;
+        }
+        .page-header h1 {
+            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 3px;
+            color: #ffc107;
+            text-transform: uppercase;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        .page-header p { color: #fff; font-size: 1.15rem; }
 
         .event-card {
             background-color: #1a1a1a;
@@ -81,18 +95,6 @@
             transition: 0.3s;
         }
         .btn-gallery:hover { color: #ff0000; padding-left: 5px; }
-
-        /* Filtreleme Butonları (Opsiyonel) */
-        .filter-btn {
-            background: transparent;
-            border: 1px solid #333;
-            color: #fff;
-            padding: 8px 20px;
-            border-radius: 25px;
-            margin: 5px;
-            transition: 0.3s;
-        }
-        .filter-btn:hover, .filter-btn.active { background-color: #ff0000; border-color: #ff0000; }
     </style>
     <script src="js/site.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
@@ -102,14 +104,7 @@
     <section class="page-header">
         <div class="container">
             <h1 data-i18n="media_and_events.media-and-events">Медии и Събития</h1>
-            <p class="text-secondary mt-3" data-i18n="media_and_events.our-presence-in-the-global-industry">Нашите следи в глобалната индустрия и моменти от нашите срещи</p>
-            
-            <div class="mt-4">
-                <button class="filter-btn active" data-i18n="media_and_events.all">Всички</button>
-                <button class="filter-btn" data-i18n="media_and_events.exhibitions">Изложения</button>
-                <button class="filter-btn" data-i18n="media_and_events.media">Медии</button>
-                <button class="filter-btn" data-i18n="media_and_events.meetings">Срещи</button>
-            </div>
+            <p class="mt-3" data-i18n="media_and_events.our-presence-in-the-global-industry">Нашите следи в глобалната индустрия и моменти от нашите срещи</p>
         </div>
     </section>
 
@@ -120,7 +115,7 @@
                 <div class="event-card">
                     <div class="event-img-wrapper">
                         <span class="event-badge" data-i18n="media_and_events.exhibition">Изложение</span>
-                        <img src="./IMAGES/FuarTR3_1.jpeg" alt="Automechanika Istanbul 2025" class="event-img">
+                        <img src="./IMAGES/FuarTR3_1.webp" alt="Automechanika Istanbul 2025" class="event-img">
                     </div>
                     <div class="event-body">
                         <div class="event-date" data-i18n="media_and_events.june-2025">Юни 2025</div>
@@ -150,7 +145,7 @@
                 <div class="event-card">
                     <div class="event-img-wrapper">
                         <span class="event-badge" data-i18n="media_and_events.meeting">Среща</span>
-                        <img src="./IMAGES/FuarSofya1.jpeg" alt="Sofia 2023 444" class="event-img">
+                        <img src="./IMAGES/FuarSofya1.webp" alt="Sofia 2023 444" class="event-img">
                     </div>
                     <div class="event-body">
                         <div class="event-date" data-i18n="media_and_events.november-2023">Ноември 2023</div>

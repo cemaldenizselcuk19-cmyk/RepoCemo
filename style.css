@@ -32,12 +32,13 @@
     transition: flex 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     will-change: flex; /* 👈 tells browser to prepare for animation */
     flex: 1;
+    min-width: 22%; /* Diğer kutu açıkken bile başlık sığsın */
 }
 
 /* Arka Plan Resimleri (Bu kısımları kendi resimlerinle değiştir) */
-.panel-1 { background-image: url('./IMAGES/AnasayfaMermiArkaplan.png'); }
-.panel-2 { background-image: url('./IMAGES/AnasayfaYagYakanArkaPlan.png'); }
-.panel-3 { background-image: url('./IMAGES/AnasayfaBorArkaPlan.png'); }
+.panel-1 { background-image: url('./IMAGES/AnasayfaMermiArkaplan.webp'); }
+.panel-2 { background-image: url('./IMAGES/AnasayfaYagYakanArkaPlan.webp'); }
+.panel-3 { background-image: url('./IMAGES/AnasayfaBorArkaPlan.webp'); }
 
 /* HOVER DURUMU: Üzerine gelince genişlet */
 .panel:hover {
@@ -58,9 +59,10 @@
 .panel-header {
     font-weight: 700;
     margin: 0;
-    font-size: 18px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 16px;
+    line-height: 1.3;
+    white-space: normal; /* Uzun başlık alt satıra geçer */
+    overflow-wrap: break-word;
     transition: transform 0.6s ease, writing-mode 0s;
 }
 
@@ -68,7 +70,7 @@
 .hover-info {
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s 0.3s ease, visibility 0.4s 0.3s ease; /* Gecikmeli görünür */
+    transition: opacity 0.3s 0.15s ease, visibility 0.3s 0.15s ease; /* Gecikmeli görünür */
     margin-top: 20px;
 }
 
@@ -100,9 +102,17 @@
         height: 60vh; /* Mobilde biraz daha kısa olabilir */
     }
 
+    .panel {
+        min-width: 24%;
+    }
+
+    .panel-content {
+        left: 7px;
+        right: 7px;
+    }
+
     .panel-header {
-        font-size: 14px; /* Mobilde yazılar küçüldü */
-        padding: 0 5px; /* Kenarlara yapışmasın */
+        font-size: 11px; /* Mobilde yazılar küçüldü */
         line-height: 1.2;
     }
 
