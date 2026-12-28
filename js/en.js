@@ -246,10 +246,6 @@ window.SITE_EN = {
     // media_and_events.html
     'media_and_events.media-and-events': 'Media and Events',
     'media_and_events.our-presence-in-the-global-industry': 'Our presence in the global industry and moments from our meetings',
-    'media_and_events.all': 'All',
-    'media_and_events.exhibitions': 'Exhibitions',
-    'media_and_events.media': 'Media',
-    'media_and_events.meetings': 'Meetings',
     'media_and_events.exhibition': 'Exhibition',
     'media_and_events.june-2025': 'June 2025',
     'media_and_events.visit-us-at-the-largest-automotive': 'Visit us at the largest automotive exhibition in the region to see our new technologies.',
