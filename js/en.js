@@ -69,6 +69,7 @@ window.SITE_EN = {
     'common.important-not-necessary-for-vehicles-with': '<strong>Important:</strong> Not necessary for vehicles with less than 30,000 km.',
 
     // index.html
+    'index.heading': '444 Car Additives and Products',
     'index.protect-your-engine': 'PROTECT YOUR ENGINE',
     'index.nanotechnology-oil-additive': 'Nanotechnology Oil Additive',
     'index.an-advanced-formula-for-maximum-performance': 'An advanced formula for maximum performance.',
@@ -100,7 +101,7 @@ window.SITE_EN = {
     'index.automechanika-istanbul-2024': 'Automechanika Istanbul 2024',
     'index.automechanika-istanbul-2025': 'Automechanika Istanbul 2025',
     'index.racing': 'Racing',
-    'index.page-title': '444 Motor Oils',
+    'index.page-title': '444 Bulgaria | Oil and Fuel Additives and Car Care',
 
     // katalogIndex.html
     'katalogIndex.product-catalogue': 'PRODUCT CATALOGUE',
@@ -270,7 +271,7 @@ window.SITE_EN = {
     'media_and_events.our-racing-success': 'Our Racing Success',
     'media_and_events.444-products-have-proven-their-power': '444 products have proven their power even in extreme racing conditions.',
     'media_and_events.results': 'Results →',
-    'media_and_events.page-title': '444 Media and Events | Automechanika and Worldwide Presence',
+    'media_and_events.page-title': 'Media and Events | 444 at Automechanika',
 
     // Event_detail_1.html
     'Event_detail_1.event-gallery': 'EVENT GALLERY',
