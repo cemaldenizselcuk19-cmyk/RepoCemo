@@ -1,0 +1,38 @@
+/* Header, footer and language switch. Used by every page. */
+
+.lang-loading body { visibility: hidden; }
+
+site-header,
+site-footer {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.5;
+    color: #fff;
+    background-color: #0d0d0d;
+}
+
+/* Header: stays at the top while scrolling, without covering the page */
+site-header { position: sticky; top: 0; z-index: 1030; }
+site-header .top-header { background-color: #212529; }
+site-header .container { display: flex; align-items: center; justify-content: space-between; }
+site-header .navbar-brand img { transition: transform 0.3s ease; }
+site-header .navbar-brand:hover img { transform: scale(1.05); }
+site-header .nav-link { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; color: #fff; transition: color 0.3s; }
+site-header .nav-link:hover,
+site-header .navbar-nav .nav-link.active { color: #ffc107; }
+site-header .btn-warning { background-color: #ffc107; border: none; font-size: 13px; transition: transform 0.2s; }
+site-header .btn-warning:hover { background-color: #e5af06; transform: scale(1.05); }
+
+.lang-switcher a { color: #fff; opacity: 0.65; text-decoration: none; padding: 4px; }
+.lang-switcher a.active { opacity: 1; font-weight: 700; }
+
+/* Footer */
+site-footer { border-top: 3px solid #ffc107; }
+site-footer .container { display: block; }
+site-footer p { color: #adb5bd; }
+site-footer hr { border-color: #6c757d; }
+site-footer .footer-links li { margin-bottom: 12px; }
+site-footer .footer-links a { color: #bbb; font-size: 14px; text-decoration: none; transition: all 0.3s ease; }
+site-footer .footer-links a:hover { color: #ffc107; padding-left: 8px; }
+site-footer .social-links a { display: inline-block; margin-right: 16px; font-size: 18px; color: #fff; transition: all 0.3s ease; }
+site-footer .social-links a:hover { color: #ffc107; transform: translateY(-3px); }

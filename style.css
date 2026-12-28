@@ -1,25 +1,4 @@
-/* Ana Kapsayıcı: Tam Ekran Yükseklik */
-**CSS (style.css):**
-```css
-body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: #f4f4f4;
-}
-
-.bg-black {
-    background-color: #111 !important; /* Orijinal koyu ton */
-}
-
-.nav-link {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    transition: color 0.3s;
-}
-
-.nav-link:hover {
-    color: #ffc107 !important; /* Üzerine gelince sarı yanma efekti */
-}
+/* Home page */
 
 .btn-warning {
     background-color: #ffc107;
@@ -31,11 +10,6 @@ body {
 .btn-warning:hover {
     transform: scale(1.05);
     background-color: #e5af06;
-}
-
-/* Sayfa aşağı kayınca header'ın üstte kalması için ek ayarlar */
-.fixed-top {
-    z-index: 1030;
 }
 
 .expanding-slider {
@@ -53,7 +27,7 @@ body {
     cursor: pointer;
     overflow: hidden; /* Taşmaları gizler */
     border-right: 1px solid rgba(255,255,255,0.1);
-    
+
     /* 1. SİHİRLİ SATIR: Geçiş efekti */
     transition: flex 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     will-change: flex; /* 👈 tells browser to prepare for animation */
@@ -68,11 +42,9 @@ body {
 /* HOVER DURUMU: Üzerine gelince genişlet */
 .panel:hover {
     /* 3. SİHİRLİ SATIR: Hover olunca daha fazla esne */
-    flex: 4; 
+    flex: 4;
     box-shadow: 0 0 50px rgba(0,0,0,0.5);
 }
-
-
 
 /* İçerik Konumlandırma */
 .panel-content {
@@ -91,7 +63,6 @@ body {
     text-overflow: ellipsis;
     transition: transform 0.6s ease, writing-mode 0s;
 }
-
 
 /* Hover Bilgisi: Varsayılan olarak gizli */
 .hover-info {
@@ -128,7 +99,7 @@ body {
     .expanding-slider {
         height: 60vh; /* Mobilde biraz daha kısa olabilir */
     }
-    
+
     .panel-header {
         font-size: 14px; /* Mobilde yazılar küçüldü */
         padding: 0 5px; /* Kenarlara yapışmasın */
@@ -194,18 +165,6 @@ body {
     letter-spacing: 0.5px;
     margin-bottom: 5px;
 }
-
-.top-bar {
-    background-color: #f8f9fa;
-    padding: 8px 0;
-    font-size: 13px;
-    border-bottom: 1px solid #eee;
-}
-.main-nav {
-    background-color: #fff;
-    padding: 15px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
 .container {
     display: flex;
     justify-content: space-between;
@@ -213,23 +172,6 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 15px;
-}
-.nav-menu {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-}
-.nav-menu a {
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
-    font-size: 14px;
-}
-.shop-btn {
-    background-color: #e30613;
-    color: #fff !important;
-    padding: 8px 15px;
-    border-radius: 4px;
 }
 
 /* --- Basında Biz ve Etkinlikler Stilleri --- */
@@ -257,16 +199,16 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    
+
     /* Kararma efekti: Siyah, %70 şeffaf arka plan */
-    background-color: rgba(0, 0, 0, 0.7); 
+    background-color: rgba(0, 0, 0, 0.7);
     color: #fff; /* Yazı rengi beyaz */
-    
+
     padding: 20px;
     text-align: center;
-    
+
     /* Varsayılan olarak gizli */
-    opacity: 0; 
+    opacity: 0;
     transition: opacity 0.4s ease; /* Belirme efekti süresi */
 }
 
@@ -287,48 +229,4 @@ body {
 /* 2. Üzerine gelince kararma katmanını ve yazıyı göster */
 .event-card:hover .event-overlay {
     opacity: 1; /* Görünür yap */
-}
-
-/* --- Footer Stilleri --- */
-
-.bg-black {
-    background-color: #0d0d0d !important; /* Çok koyu siyah */
-}
-
-.main-footer {
-    border-top: 3px solid #ffc107; /* Footer'ın en üstüne ince sarı bir çizgi */
-}
-
-/* Linklerin görünümü ve hover efekti */
-.footer-links li {
-    margin-bottom: 12px;
-}
-
-.footer-links a {
-    color: #bbb;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 14px;
-}
-
-.footer-links a:hover {
-    color: #ffc107; /* Üzerine gelince sarı olsun */
-    padding-left: 8px; /* Hafif sağa kaysın */
-}
-
-/* Sosyal Medya İkon Hover Efekti */
-.social-links a {
-    font-size: 18px;
-    transition: transform 0.3s ease, color 0.3s ease;
-    display: inline-block;
-}
-
-.social-links a:hover {
-    color: #ffc107 !important;
-    transform: translateY(-3px); /* Hafif yukarı zıplasın */
-}
-
-/* İletişim İkonları */
-.contact-item i {
-    font-size: 16px;
 }

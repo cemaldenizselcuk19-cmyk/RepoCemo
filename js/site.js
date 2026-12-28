@@ -1,0 +1,218 @@
+/*
+ * Shared code for every page:
+ *   1. Google Analytics and Meta Pixel
+ *   2. <site-header> and <site-footer>
+ *   3. Language switch (Bulgarian is in the HTML, English is in js/en.js)
+ *
+ * Load it in <head> without "defer", so the header is there on first paint.
+ */
+(function () {
+    'use strict';
+
+    // ---------------------------------------------------------------- Settings
+
+    var GA_ID = 'G-BKE66V4J4L';
+    var PIXEL_ID = '792966520565131';
+    var SHOP_URL = 'https://www.emag.bg/vendors/vendor/ignivmod?ref=seller-page-see-all-products';
+    var PHONE = '+359 87 713 85 01';
+    var EMAIL = 'bulgaria@444.com.tr';
+    var LANG_KEY = 'website_lang';
+
+    // ---------------------------------------------------------------- Tracking
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
+
+    if (!window.fbq) {
+        var fbq = window.fbq = function () {
+            if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+            else fbq.queue.push(arguments);
+        };
+        window._fbq = window._fbq || fbq;
+        fbq.push = fbq;
+        fbq.loaded = true;
+        fbq.version = '2.0';
+        fbq.queue = [];
+        addScript('https://connect.facebook.net/en_US/fbevents.js');
+    }
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+
+    function addScript(src, onload, onerror) {
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = src;
+        if (onload) script.onload = onload;
+        if (onerror) script.onerror = onerror;
+        document.head.appendChild(script);
+    }
+
+    // ------------------------------------------------------- Header and footer
+
+    // Pages that are not listed here are category or product pages.
+    var MENU_ITEM = {
+        'index': 'index',
+        'markaBio': 'markaBio',
+        'contact': 'contact',
+        'start_selling': '',
+        'media_and_events': '',
+        'Event_detail_1': ''
+    };
+
+    function activeMenuItem() {
+        var page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+        return page in MENU_ITEM ? MENU_ITEM[page] : 'katalogIndex';
+    }
+
+    function menuLink(page, key, text) {
+        var active = activeMenuItem() === page;
+        return '<li class="nav-item"><a class="nav-link px-3' + (active ? ' active" aria-current="page' : '') +
+            '" href="' + page + '.html" data-i18n="' + key + '">' + text + '</a></li>';
+    }
+
+    function languageLinks() {
+        return '<a href="#" data-lang="bg">BG</a> | <a href="#" data-lang="en">EN</a>';
+    }
+
+    var HEADER =
+        '<header class="shadow-sm">' +
+            '<div class="top-header py-2 d-none d-md-block">' +
+                '<div class="container small">' +
+                    '<div>' +
+                        '<i class="fas fa-phone-alt me-2 text-warning"></i> ' + PHONE +
+                        '<span class="mx-3 text-secondary">|</span>' +
+                        '<i class="fas fa-envelope me-2 text-warning"></i> ' + EMAIL +
+                    '</div>' +
+                    '<div class="lang-switcher">' + languageLinks() + '</div>' +
+                '</div>' +
+            '</div>' +
+            '<nav class="navbar navbar-expand-lg navbar-dark py-3">' +
+                '<div class="container">' +
+                    '<a class="navbar-brand" href="index.html"><img src="IMAGES/444Logo.png" alt="444" height="70"></a>' +
+                    '<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" ' +
+                        'aria-controls="navbarNav" aria-expanded="false" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>' +
+                    '<div class="collapse navbar-collapse" id="navbarNav">' +
+                        '<ul class="navbar-nav ms-auto align-items-center">' +
+                            menuLink('index', 'nav.home', 'НАЧАЛО') +
+                            menuLink('markaBio', 'nav.about', 'ЗА НАС') +
+                            menuLink('katalogIndex', 'nav.products', 'ПРОДУКТИ') +
+                            menuLink('contact', 'nav.contact', 'КОНТАКТИ') +
+                            '<li class="nav-item ms-lg-3"><a class="btn btn-warning fw-bold px-4 rounded-pill" href="' + SHOP_URL +
+                                '" data-i18n="nav.shop">ПАЗАРУВАЙ</a></li>' +
+                            '<li class="nav-item lang-switcher d-md-none my-3">' + languageLinks() + '</li>' +
+                        '</ul>' +
+                    '</div>' +
+                '</div>' +
+            '</nav>' +
+        '</header>';
+
+    var FOOTER =
+        '<footer class="pt-5 pb-3">' +
+            '<div class="container">' +
+                '<div class="row g-4">' +
+                    '<div class="col-md-4">' +
+                        '<img src="IMAGES/444Logo.png" alt="444" height="60" class="mb-3">' +
+                        '<p class="small mt-2" data-i18n="footer.about">Нашата компания е собственик на марката и производител на продуктите 444. ' +
+                            'С над 20-годишен опит в сектора, ние произвеждаме най-доброто за вашия двигател.</p>' +
+                        '<div class="social-links">' +
+                            '<a href="https://www.facebook.com/profile.php?id=61578194187478" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>' +
+                            '<a href="https://www.instagram.com/444bulgaria/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="col-md-4 ps-md-5">' +
+                        '<h5 class="fw-bold mb-4 text-warning" data-i18n="footer.menu">Бързо меню</h5>' +
+                        '<ul class="list-unstyled footer-links">' +
+                            '<li><a href="index.html" data-i18n="footer.home">Начало</a></li>' +
+                            '<li><a href="katalogIndex.html" data-i18n="footer.products">Нашите Продукти</a></li>' +
+                            '<li><a href="media_and_events.html" data-i18n="footer.media">Медиите за нас</a></li>' +
+                            '<li><a href="start_selling.html" data-i18n="footer.distributor">Стани дистрибутор</a></li>' +
+                            '<li><a href="contact.html" data-i18n="footer.contact">Свържете се с нас</a></li>' +
+                        '</ul>' +
+                    '</div>' +
+                    '<div class="col-md-4">' +
+                        '<h5 class="fw-bold mb-4 text-warning" data-i18n="footer.contact">Свържете се с нас</h5>' +
+                        '<p class="small"><i class="fas fa-phone-alt text-warning me-3"></i>' + PHONE + '</p>' +
+                        '<p class="small"><i class="fas fa-envelope text-warning me-3"></i>' + EMAIL + '</p>' +
+                    '</div>' +
+                '</div>' +
+                '<hr class="my-4">' +
+                '<p class="small text-center mb-0" data-i18n="footer.copyright">© 2026 444 МОТОРНИ МАСЛА. Всички права запазени.</p>' +
+            '</div>' +
+        '</footer>';
+
+    function defineElement(name, html) {
+        customElements.define(name, class extends HTMLElement {
+            connectedCallback() { if (!this.firstChild) this.innerHTML = html; }
+        });
+    }
+    defineElement('site-header', HEADER);
+    defineElement('site-footer', FOOTER);
+
+    // ---------------------------------------------------------------- Language
+
+    /*
+     * data-i18n="key"              translates the content of an element
+     * data-i18n-placeholder="key"  translates the placeholder of a form field
+     */
+    var root = document.documentElement;
+    var bulgarian = new Map();
+
+    function savedLanguage() {
+        try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'bg'; } catch (e) { return 'bg'; }
+    }
+
+    function saveLanguage(lang) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage is blocked */ }
+    }
+
+    function translate(selector, attribute, property, lang) {
+        document.querySelectorAll(selector).forEach(function (el) {
+            var original = bulgarian.get(el) || {};
+            if (!(property in original)) original[property] = el[property];
+            bulgarian.set(el, original);
+            var english = lang === 'en' && window.SITE_EN[el.getAttribute(attribute)];
+            el[property] = english || original[property];
+        });
+    }
+
+    function showLanguage(lang) {
+        root.lang = lang;
+        translate('title[data-i18n]', 'data-i18n', 'textContent', lang);
+        translate('body [data-i18n]', 'data-i18n', 'innerHTML', lang);
+        translate('[data-i18n-placeholder]', 'data-i18n-placeholder', 'placeholder', lang);
+        document.querySelectorAll('[data-lang]').forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-lang') === lang);
+        });
+    }
+
+    // The English texts are downloaded only when somebody needs them.
+    function setLanguage(lang, done) {
+        if (lang === 'bg' || window.SITE_EN) {
+            showLanguage(lang);
+            done();
+            return;
+        }
+        addScript('js/en.js', function () { showLanguage('en'); done(); }, function () { showLanguage('bg'); done(); });
+    }
+
+    function revealPage() { root.classList.remove('lang-loading'); }
+
+    // Don't show Bulgarian for a moment to visitors who chose English.
+    if (savedLanguage() === 'en') root.classList.add('lang-loading');
+
+    document.addEventListener('DOMContentLoaded', function () {
+        setLanguage(savedLanguage(), revealPage);
+    });
+
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('[data-lang]');
+        if (!link) return;
+        event.preventDefault();
+        var lang = link.getAttribute('data-lang');
+        saveLanguage(lang);
+        setLanguage(lang, revealPage);
+    });
+})();
