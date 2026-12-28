@@ -1,0 +1,125 @@
+/* Product pages */
+
+/* --- 1. Global Re-styling --- */
+body {
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- 3. Responsive Padding --- */
+.product-section {
+    padding: 40px 0 80px;
+}
+
+/* --- 4. Product Components --- */
+
+/* Breadcrumb Refinement */
+.breadcrumb { font-size: 0.85rem; }
+.breadcrumb-item a { color: #888; text-decoration: none; transition: 0.3s; }
+.breadcrumb-item a:hover { color: #ffc107; }
+.breadcrumb-item.active { color: #fff; }
+.breadcrumb-item+.breadcrumb-item::before { color: #444; }
+
+/* Image Box  */
+.product-image-box {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Derinlik */
+    border: 1px solid #222;
+    text-align: center;
+    transition: 0.3s;
+}
+.product-image-box img {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+/* Typography & Info */
+.product-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.product-description {
+    color: #bbb;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* (Feature List) */
+.feature-list { list-style: none; padding: 0; margin-bottom: 40px; }
+.feature-list li {
+    margin-bottom: 18px;
+    padding-left: 35px;
+    position: relative;
+    font-size: 1rem;
+    color: #ddd;
+}
+/*  Checkmark  */
+.feature-list li::before {
+    content: '\f058'; /* FontAwesome Check Circle */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: #ffc107;
+    font-size: 1.2rem;
+    top: 1px;
+}
+
+/* --- 5. CTA --- */
+.btn-contact {
+    background: linear-gradient(45deg, #e3ba02, #ffc107); /* Hafif degrade */
+    color: #000 !important; /* Metin siyah olsun, daha iyi okunur */
+    padding: 18px 45px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 50px; /* Tam yuvarlak */
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 5px 20px rgba(227, 186, 2, 0.3);
+    font-size: 1.1rem;
+}
+.btn-contact:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(227, 186, 2, 0.5);
+    background: linear-gradient(45deg, #ffc107, #e3ba02); /* Degrade tersine */
+}
+
+/* --- 6. Usage --- */
+.usage-box {
+    background: #161616; /* Arka plandan bir tık daha açık gri */
+    border-left: 4px solid #ff0000; /* Kırmızı vurgu burada kalsın */
+    padding: 30px;
+    margin-top: 50px;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.usage-box h3 {
+    font-size: 1.4rem;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.usage-list {
+    list-style: decimal; /* Numaralı liste */
+    padding-left: 20px;
+    color: #bbb;
+}
+.usage-list li { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.6; }

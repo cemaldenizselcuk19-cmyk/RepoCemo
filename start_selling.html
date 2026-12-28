@@ -1,37 +1,13 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '792966520565131');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
-/></noscript>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKE66V4J4L"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "G-BKE66V4J4L");
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="lang.js" defer></script>
-    <title>Станете дистрибутор на 444 | Партньорство</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
+    <title data-i18n="start_selling.page-title">Станете дистрибутор на 444 | Партньорство</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="css/site.css">
     <style>
         :root {
             --primary-yellow: #ffc107;
@@ -40,22 +16,16 @@ src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
             --text-gray: #b0b0b0;
         }
 
-        body { 
-            font-family: 'Montserrat', sans-serif; 
-            background-color: #fff; 
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff;
             color: #111;
             margin: 0;
         }
 
-        /* --- NAVIGATION --- */
-        .navbar { background-color: var(--dark-bg) !important; padding: 15px 0; }
-        .nav-link { font-weight: 700; font-size: 13px; letter-spacing: 1px; color: #fff !important; }
-        .nav-link:hover { color: var(--primary-yellow) !important; }
-        .fixed-header-spacer { height: 120px; } /* Header yüksekliği kadar boşluk */
-
         /* --- HERO SECTION --- */
         .dist-hero {
-            background: linear-gradient(90deg, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.4) 100%), 
+            background: linear-gradient(90deg, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.4) 100%),
                         url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2000&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
@@ -69,9 +39,9 @@ src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
 
         /* --- FEATURES SECTION --- */
         .section-title { font-weight: 800; position: relative; padding-bottom: 15px; margin-bottom: 40px; }
-        .section-title::after { 
-            content: ''; position: absolute; left: 0; bottom: 0; 
-            width: 60px; height: 5px; background: var(--primary-yellow); 
+        .section-title::after {
+            content: ''; position: absolute; left: 0; bottom: 0;
+            width: 60px; height: 5px; background: var(--primary-yellow);
         }
 
         .info-card {
@@ -90,14 +60,14 @@ src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
         /* --- FORM SECTION --- */
         .form-section { background-color: #f9f9f9; padding: 80px 0; }
         .form-wrapper { background: white; padding: 50px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
-        
+
         .form-label { font-weight: 700; font-size: 13px; text-transform: uppercase; color: #444; }
-        .form-control { 
-            border-radius: 0; border: 2px solid #eee; padding: 12px; 
+        .form-control {
+            border-radius: 0; border: 2px solid #eee; padding: 12px;
             transition: 0.3s; font-size: 14px;
         }
-        .form-control:focus { 
-            border-color: var(--primary-yellow); box-shadow: none; outline: 0; 
+        .form-control:focus {
+            border-color: var(--primary-yellow); box-shadow: none; outline: 0;
         }
 
         .btn-send {
@@ -113,57 +83,25 @@ src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
         }
         .btn-send:hover { background: #000; color: #fff; }
 
-        /* --- FOOTER (FIXED & CLEAN) --- */
-        footer { background: var(--dark-bg); color: white; border-top: 4px solid var(--primary-yellow); padding-top: 60px; }
-        .footer-logo { height: 50px; margin-bottom: 20px; }
-        .footer-title { color: var(--primary-yellow); font-weight: 700; margin-bottom: 25px; text-transform: uppercase; font-size: 1rem; }
-        .footer-links { list-style: none; padding: 0; }
-        .footer-links li { margin-bottom: 12px; }
-        .footer-links a { color: var(--text-gray); text-decoration: none; font-size: 14px; transition: 0.3s; }
-        .footer-links a:hover { color: var(--primary-yellow); padding-left: 5px; }
-        .social-box a { color: white; margin-right: 15px; font-size: 1.2rem; transition: 0.3s; }
-        .social-box a:hover { color: var(--primary-yellow); }
-        .copyright { background: #050505; padding: 20px 0; margin-top: 50px; color: #555; font-size: 12px; }
-
         @media (max-width: 768px) {
             .dist-hero h1 { font-size: 2.5rem; }
             .form-wrapper { padding: 30px; }
         }
     </style>
+    <script src="js/site.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
-    <div class="container">
-        <a class="navbar-brand" href="index.html">
-            <img src="./IMAGES/444Logo.png" alt="444 Logo" height="60">
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="index.html">НАЧАЛО</a></li>
-                <li class="nav-item"><a class="nav-link" href="markaBio.html">444</a></li>
-                <li class="nav-item"><a class="nav-link" href="katalogIndex.html">ПРОДУКТИ</a></li>
-                <li class="nav-item"><a class="nav-link" href="contact.html">КОНТАКТИ</a></li>
-                <li class="nav-item ms-lg-3">
-                    <a href="https://www.emag.bg/vendors/vendor/ignivmod?ref=seller-page-see-all-products" class="btn btn-warning fw-bold px-4 rounded-0">ПАЗАРУВАЙ</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<div class="fixed-header-spacer"></div>
+<site-header></site-header>
 
 <section class="dist-hero">
     <div class="container">
         <div class="row">
             <div class="col-lg-7">
-                <h1 class="mb-0">СТАНЕТЕ НАШ</h1>
-                <h1 style="color: var(--primary-yellow);">ДИСТРИБУТОР</h1>
-                <p>Лидер в автомобилните иновации търси своите партньори в България.</p>
+                <h1 class="mb-0" data-i18n="start_selling.become-our">СТАНЕТЕ НАШ</h1>
+                <h1 style="color: var(--primary-yellow);" data-i18n="start_selling.distributor">ДИСТРИБУТОР</h1>
+                <p data-i18n="start_selling.a-leader-in-automotive-innovation-is">Лидер в автомобилните иновации търси своите партньори в България.</p>
             </div>
         </div>
     </div>
@@ -173,29 +111,29 @@ src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
     <div class="container py-5">
         <div class="row">
             <div class="col-12 text-center text-md-start">
-                <h2 class="section-title">ЗАЩО ПАРТНЬОРСТВО С 444?</h2>
+                <h2 class="section-title" data-i18n="start_selling.why-partner-with-444">ЗАЩО ПАРТНЬОРСТВО С 444?</h2>
             </div>
         </div>
         <div class="row g-4">
             <div class="col-md-4">
                 <div class="info-card">
                     <i class="fas fa-industry"></i>
-                    <h4>Директен Производител</h4>
-                    <p>Ние контролираме целия процес — от R&D до крайната опаковка. Получавате гарантирано качество без посредници.</p>
+                    <h4 data-i18n="start_selling.direct-manufacturer">Директен Производител</h4>
+                    <p data-i18n="start_selling.we-control-the-whole-process-from">Ние контролираме целия процес — от R&D до крайната опаковка. Получавате гарантирано качество без посредници.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="info-card">
                     <i class="fas fa-hand-holding-usd"></i>
-                    <h4>Максимална Печалба</h4>
-                    <p>Атрактивни дистрибуторски цени и гъвкави схеми за отстъпки, проектирани за дългосрочен растеж на вашия бизнес.</p>
+                    <h4 data-i18n="start_selling.maximum-profit">Максимална Печалба</h4>
+                    <p data-i18n="start_selling.attractive-distributor-prices-and-flexible-discounts">Атрактивни дистрибуторски цени и гъвкави схеми за отстъпки, проектирани за дългосрочен растеж на вашия бизнес.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="info-card">
                     <i class="fas fa-boxes"></i>
-                    <h4>Складова Наличност</h4>
-                    <p>Бърза доставка и 99% наличност на всички продукти в каталога ни през цялата година.</p>
+                    <h4 data-i18n="start_selling.in-stock">Складова Наличност</h4>
+                    <p data-i18n="start_selling.fast-delivery-and-99-availability-of">Бърза доставка и 99% наличност на всички продукти в каталога ни през цялата година.</p>
                 </div>
             </div>
         </div>
@@ -209,35 +147,41 @@ src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
                 <div class="form-wrapper">
                     <div class="row">
                         <div class="col-md-12 mb-5">
-                            <h2 class="fw-800">ФОРМА ЗА ЗАПИТВАНЕ</h2>
-                            <p class="text-muted small">Попълнете формата и наш представител ще се свърже с вас до 24 часа.</p>
+                            <h2 class="fw-800" data-i18n="start_selling.inquiry-form">ФОРМА ЗА ЗАПИТВАНЕ</h2>
+                            <p class="text-muted small" data-i18n="start_selling.fill-in-the-form-and-our">Попълнете формата и наш представител ще се свърже с вас до 24 часа.</p>
                         </div>
                         <div class="col-md-12">
-                            <form>
+                            <form id="distributor-form">
                                 <div class="row g-4">
                                     <div class="col-md-6">
-                                        <label class="form-label">Име и Фамилия</label>
-                                        <input type="text" class="form-control" placeholder="Въведете име">
+                                        <label class="form-label" for="f-name" data-i18n="start_selling.full-name">Име и Фамилия</label>
+                                        <input type="text" class="form-control" id="f-name" name="name" autocomplete="name" placeholder="Въведете име" data-i18n-placeholder="start_selling.enter-your-name" required>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label">Име на фирма</label>
-                                        <input type="text" class="form-control" placeholder="Фирма">
+                                        <label class="form-label" for="f-company" data-i18n="start_selling.company-name">Име на фирма</label>
+                                        <input type="text" class="form-control" id="f-company" name="company" autocomplete="organization" placeholder="Фирма" data-i18n-placeholder="start_selling.company" required>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label">Електронна поща</label>
-                                        <input type="email" class="form-control" placeholder="email@domain.com">
+                                        <label class="form-label" for="f-email" data-i18n="start_selling.email">Електронна поща</label>
+                                        <input type="email" class="form-control" id="f-email" name="email" autocomplete="email" placeholder="email@domain.com" required>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label">Телефон за връзка</label>
-                                        <input type="tel" class="form-control" placeholder="+359 ...">
+                                        <label class="form-label" for="f-phone" data-i18n="start_selling.phone-number">Телефон за връзка</label>
+                                        <input type="tel" class="form-control" id="f-phone" name="phone" autocomplete="tel" placeholder="+359 ..." required>
                                     </div>
                                     <div class="col-12">
-                                        <label class="form-label">Вашето съобщение</label>
-                                        <textarea class="form-control" rows="5" placeholder="Напишете ни за вашия регион и дейност..."></textarea>
+                                        <label class="form-label" for="f-message" data-i18n="start_selling.your-message">Вашето съобщение</label>
+                                        <textarea class="form-control" id="f-message" name="message" rows="5" placeholder="Напишете ни за вашия регион и дейност..." data-i18n-placeholder="start_selling.tell-us-about-your-region-and"></textarea>
                                     </div>
                                     <div class="col-md-4">
-                                        <button type="submit" class="btn-send">ИЗПРАТИ <i class="fas fa-chevron-right ms-2"></i></button>
+                                        <button type="submit" class="btn-send"><span data-i18n="start_selling.send">ИЗПРАТИ</span> <i class="fas fa-chevron-right ms-2"></i></button>
                                     </div>
+                                    <div class="col-12" aria-live="polite">
+                                        <p class="mb-0" data-status="sending" hidden data-i18n="start_selling.sending">Изпращане...</p>
+                                        <p class="mb-0 text-success fw-bold" data-status="sent" hidden data-i18n="start_selling.thank-you-we-have-received-your">Благодарим ви! Получихме вашето запитване.</p>
+                                        <p class="mb-0 text-danger fw-bold" data-status="error" hidden data-i18n="start_selling.your-request-was-not-sent-please">Запитването не беше изпратено. Моля, обадете се на +359 87 713 85 01 или пишете на bulgaria@444.com.tr.</p>
+                                    </div>
+                                    <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
                                 </div>
                             </form>
                         </div>
@@ -248,44 +192,7 @@ src="https://www.facebook.com/tr?id=792966520565131&ev=PageView&noscript=1"
     </div>
 </section>
 
-<footer>
-    <div class="container">
-        <div class="row g-5">
-            <div class="col-md-4">
-                <img src="./IMAGES/444Logo.png" alt="444 Logo" class="footer-logo">
-                <p class="text-secondary small">
-                    Собственик на марката и производител на висококачествени автомобилни продукти с над 20 години присъствие на международния пазар.
-                </p>
-                <div class="social-box mt-4">
-                    <a href="https://www.facebook.com/profile.php?id=61578194187478"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/444bulgaria/"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <h5 class="footer-title">Бързи връзки</h5>
-                <ul class="footer-links">
-                    <li><a href="index.html">Начална страница</a></li>
-                    <li><a href="katalogIndex.html">Продуктов каталог</a></li>
-                    <li><a href="markaBio.html">За марката 444</a></li>
-                    <li><a href="contact.html">Контакти</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4">
-                <h5 class="footer-title">Контакти</h5>
-                <p class="text-secondary small mb-2"><i class="fas fa-map-marker-alt text-warning me-2"></i> Plovdiv, Bulgaria</p>
-                <p class="text-secondary small mb-2"><i class="fas fa-phone-alt text-warning me-2"></i> +359 87 713 85 01</p>
-                <p class="text-secondary small mb-0"><i class="fas fa-envelope text-warning me-2"></i> bulgaria@444.com.tr</p>
-            </div>
-        </div>
-    </div>
-    <div class="copyright text-center">
-        <div class="container">
-            &copy; 2026 444 МОТОРНИ МАСЛА & АВТОХИМИЯ. Всички права запазени.
-        </div>
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<site-footer></site-footer>
+<script src="js/distributor-form.js"></script>
 </body>
 </html>
