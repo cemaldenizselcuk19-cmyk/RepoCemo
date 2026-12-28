@@ -113,7 +113,7 @@ window.SITE_EN = {
     'katalogIndex.page-title': '444 Products | Oil and Fuel Additives',
 
     // dobavki-za-maslo.html
-    'dobavki-za-maslo.oil-additives': '/ Oil Additives',
+    'dobavki-za-maslo.oil-additives': 'Oil Additives',
     'dobavki-za-maslo.oil-additives-2': 'OIL ADDITIVES',
     'dobavki-za-maslo.nanotechnology-for-oil': 'Nanotechnology for Oil',
     'dobavki-za-maslo.reduces-friction-and-wear-increases-engine': 'Reduces friction and wear. Increases engine power with nanoparticles.',
@@ -128,7 +128,7 @@ window.SITE_EN = {
     'dobavki-za-maslo.page-title': '444 Oil Additives | Professional Engine Protection',
 
     // fuel-additives.html
-    'fuel-additives.fuel-additives': '/ Fuel Additives',
+    'fuel-additives.fuel-additives': 'Fuel Additives',
     'fuel-additives.fuel-additives-2': 'FUEL ADDITIVES',
     'fuel-additives.premium-diesel-fuel-additive': 'Premium Diesel Fuel Additive',
     'fuel-additives.cleans-the-injectors-raises-the-cetane': 'Cleans the injectors, raises the cetane number and improves combustion.',
@@ -171,7 +171,7 @@ window.SITE_EN = {
     'service-products.page-title': '444 Service Products | Sprays and Repair',
 
     // car-care.html
-    'car-care.car-care': '/ Car Care',
+    'car-care.car-care': 'Car Care',
     'car-care.car-care-2': 'CAR CARE',
     'car-care.444-tire-shine-spray-600-ml': '444 Tire Shine Spray 600 ml',
     'car-care.gives-tires-a-deep-black-shine': 'Gives tires a deep black shine and protects them from harmful UV rays.',

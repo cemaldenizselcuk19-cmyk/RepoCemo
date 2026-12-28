@@ -16,107 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="css/site.css">
-    <style>
-        :root {
-            --brand-yellow: #ffc107;
-            --brand-yellow-dark: #e5af06;
-            --dark-bg: #0c0c0c;
-            --card-bg: #1a1a1a;
-        }
-
-        body {
-            background-color: var(--dark-bg);
-            color: #fff;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        /* Page Title Section */
-        .page-title {
-            padding: 60px 0;
-            text-align: center;
-            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85));
-            background-size: cover;
-            background-position: center;
-            border-bottom: 3px solid var(--brand-yellow);
-        }
-        .page-title h1 { font-weight: 800; text-transform: uppercase; letter-spacing: 3px; }
-
-        .breadcrumb { font-size: 0.85rem; justify-content: center; }
-        .breadcrumb a { color: var(--brand-yellow); text-decoration: none; }
-
-        /* Product Cards */
-        .product-card {
-            background-color: var(--card-bg);
-            border: 1px solid #333;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover {
-            border-color: var(--brand-yellow);
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.15);
-        }
-
-        .product-img-container {
-            padding: 20px;
-            background-color: #fff;
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .product-img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .product-info {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-info h2 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 12px;
-            min-height: 2.8rem;
-            line-height: 1.3;
-        }
-
-        .product-info p {
-            font-size: 0.82rem;
-            color: #aaa;
-            line-height: 1.5;
-            margin-bottom: 20px;
-        }
-
-        .btn-detail {
-            margin-top: auto;
-            display: block;
-            width: 100%;
-            padding: 10px;
-            background-color: var(--brand-yellow);
-            color: #000;
-            text-align: center;
-            text-decoration: none;
-            font-weight: 800;
-            text-transform: uppercase;
-            border-radius: 6px;
-            transition: 0.3s;
-        }
-
-        .btn-detail:hover { background-color: var(--brand-yellow-dark); color: #000; }
-    </style>
+    <link rel="stylesheet" href="css/category.css">
     <script src="js/site.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
@@ -143,7 +43,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/spray-za-chistene-spirachki.png" alt="Спрей за почистване на спирачки 444" class="product-img">
+                    <img src="./IMAGES/spray-za-chistene-spirachki.webp" alt="Спрей за почистване на спирачки 444" class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.444-brake-cleaner-spray">Спрей за почистване на спирачки 444</h2>
@@ -156,7 +56,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/liquid-gress.png" alt="Течна грес 444" class="product-img">
+                    <img src="./IMAGES/liquid-gress.webp" alt="Течна грес 444" class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.444-liquid-grease">Течна грес 444</h2>
@@ -169,7 +69,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/spray-za-pochistvane-dvigatel.png" alt="Спрей за почистване на двигатели 444" class="product-img">
+                    <img src="./IMAGES/spray-za-pochistvane-dvigatel.webp" alt="Спрей за почистване на двигатели 444" class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.444-engine-cleaner">Спрей за почистване на двигатели 444</h2>
@@ -182,7 +82,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/tire-sealer-healer-kit.png" alt="Спрей за ремонт на гуми 400 мл." class="product-img">
+                    <img src="./IMAGES/tire-sealer-healer-kit.webp" alt="Спрей за ремонт на гуми 400 мл." class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.tire-repair-spray-400-ml">Спрей за ремонт на гуми 400 мл.</h2>
@@ -195,7 +95,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/steering-wheel-noise-canceler.png" alt="Добавка за шума в хидравликата 330 мл." class="product-img">
+                    <img src="./IMAGES/steering-wheel-noise-canceler.webp" alt="Добавка за шума в хидравликата 330 мл." class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.power-steering-noise-stop-330-ml">Добавка за шума в хидравликата 330 мл.</h2>
@@ -208,7 +108,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/engine-oil-leak-stop.png" alt="Добавка против теч на масло 330 мл." class="product-img">
+                    <img src="./IMAGES/engine-oil-leak-stop.webp" alt="Добавка против теч на масло 330 мл." class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.engine-oil-leak-stop-330-ml">Добавка против теч на масло 330 мл.</h2>
@@ -221,7 +121,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/radiator-cleaner.png" alt="Препарат за почистване на радиатори 330 мл." class="product-img">
+                    <img src="./IMAGES/radiator-cleaner.webp" alt="Препарат за почистване на радиатори 330 мл." class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.radiator-cleaner-330-ml">Препарат за почистване на радиатори 330 мл.</h2>
@@ -234,7 +134,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/engine-block-crack-healer.jpg" alt="Ремонт на пукнатини в блока 240 мл." class="product-img">
+                    <img src="./IMAGES/engine-block-crack-healer.webp" alt="Ремонт на пукнатини в блока 240 мл." class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.engine-block-crack-repair-240-ml">Ремонт на пукнатини в блока 240 мл.</h2>
@@ -247,7 +147,7 @@
         <div class="col-md-6 col-lg-3">
             <div class="product-card">
                 <div class="product-img-container">
-                    <img src="./IMAGES/liquid-gasket-black.jpg" alt="Alfa Force RTV Черен силикон 225 гр." class="product-img">
+                    <img src="./IMAGES/liquid-gasket-black.webp" alt="Alfa Force RTV Черен силикон 225 гр." class="product-img">
                 </div>
                 <div class="product-info">
                     <h2 data-i18n="service-products.alfa-force-rtv-black-silicone-225">Alfa Force RTV Черен силикон 225 гр.</h2>
