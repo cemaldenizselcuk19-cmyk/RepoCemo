@@ -8,7 +8,7 @@
 (function () {
     'use strict';
 
-    var ACCESS_KEY = '';
+    var ACCESS_KEY = '30c9e008-553a-43d7-b88a-a699310433be';
 
     var form = document.getElementById('distributor-form');
     var button = form.querySelector('[type="submit"]');
