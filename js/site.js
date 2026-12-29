@@ -192,8 +192,8 @@
                 '<div class="row g-4">' +
                     '<div class="col-md-4">' +
                         '<img src="IMAGES/444Logo.png" alt="444" height="60" class="mb-3">' +
-                        '<p class="small mt-2" data-i18n="footer.about">Нашата компания е собственик на марката и производител на продуктите 444. ' +
-                            'С над 20-годишен опит в сектора, ние произвеждаме най-доброто за вашия двигател.</p>' +
+                        '<p class="small mt-2" data-i18n="footer.about">ИГНИВА ЕООД е тясно свързана с производителя на 444 и предлага продуктите на марката в България. ' +
+                            'Марка с над 20-годишен опит в автомобилната химия.</p>' +
                         '<div class="social-links">' +
                             '<a href="https://www.facebook.com/profile.php?id=61598172360706" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>' +
                             '<a href="https://www.instagram.com/444bulgaria/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>' +

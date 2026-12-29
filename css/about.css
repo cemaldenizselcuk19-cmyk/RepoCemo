@@ -1,0 +1,46 @@
+/* "About us" page. The dark theme comes from category.css. */
+
+.about-hero {
+    padding: 110px 0 90px;
+    text-align: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.7)), url('../IMAGES/AnasayfaBorArkaPlan.webp') center / cover;
+}
+.about-hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #ffc107; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+.about-hero p { margin: 16px 0 0; font-size: 1.2rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+
+.about-stats { padding: 35px 0; color: #000; background-color: #ffc107; }
+.about-stats strong { display: block; font-size: clamp(1.5rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.about-stats span { font-weight: 500; }
+
+.about-section { padding: 80px 0; }
+.about-section-alt { background-color: #1a1a1a; }
+.about-section h2 { margin-bottom: 24px; font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 800; color: #ffc107; }
+.about-section p { line-height: 1.75; color: #ddd; }
+.about-section .about-note { margin: 28px 0 0; padding: 14px 20px; color: #fff; background-color: #1a1a1a; border-left: 4px solid #ffc107; }
+
+.about-img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; border: 1px solid #333; border-radius: 12px; }
+
+.about-card { display: block; height: 100%; padding: 30px 24px; color: #fff; text-decoration: none; background-color: #0c0c0c; border: 1px solid #333; border-radius: 12px; transition: transform 0.3s ease, border-color 0.3s ease; }
+div.about-card { background-color: #1a1a1a; }
+a.about-card:hover { color: #fff; border-color: #ffc107; transform: translateY(-8px); }
+.about-card i { margin-bottom: 18px; font-size: 2.2rem; color: #ffc107; }
+.about-card h3 { font-size: 1.15rem; font-weight: 700; }
+.about-card p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: #bbb; }
+
+.about-statement { height: 100%; padding: 32px; background-color: #1a1a1a; border-top: 4px solid #ffc107; border-radius: 12px; }
+.about-section .about-statement h2 { margin-bottom: 14px; font-size: 1.5rem; }
+.about-statement p { margin: 0; }
+
+.about-fairs { margin: 0 0 28px; padding: 0; list-style: none; }
+.about-fairs li { display: flex; gap: 20px; padding: 11px 0; border-bottom: 1px solid #333; }
+.about-fairs strong { flex: 0 0 75px; color: #ffc107; }
+.about-link { font-weight: 700; color: #fff; text-decoration: none; border-bottom: 2px solid #ffc107; }
+.about-link:hover { color: #ffc107; }
+
+.about-cta { padding: 60px 0; text-align: center; color: #000; background-color: #ffc107; }
+.about-cta h2 { margin-bottom: 24px; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
+.about-cta a { display: inline-block; padding: 14px 40px; font-weight: 700; color: #ffc107; text-decoration: none; background-color: #0c0c0c; border-radius: 6px; }
+
+a.about-card:focus-visible, .about-cta a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 768px) { .about-section { padding: 55px 0; } }
