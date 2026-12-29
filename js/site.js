@@ -115,7 +115,8 @@
         'start_selling': '',
         'media_and_events': '',
         'Event_detail_1': '',
-        'cookies': ''
+        'cookies': '',
+        'privacy': ''
     };
 
     function activeMenuItem() {
@@ -186,6 +187,7 @@
                             '<li><a href="media_and_events.html" data-i18n="footer.media">Медиите за нас</a></li>' +
                             '<li><a href="start_selling.html" data-i18n="footer.distributor">Стани дистрибутор</a></li>' +
                             '<li><a href="contact.html" data-i18n="footer.contact">Свържете се с нас</a></li>' +
+                            '<li><a href="privacy.html" data-i18n="footer.privacy">Политика за поверителност</a></li>' +
                             '<li><a href="cookies.html" data-i18n="footer.cookies">Бисквитки</a></li>' +
                             '<li><a href="#" data-cookie-settings data-i18n="footer.cookie-settings">Настройки за бисквитки</a></li>' +
                         '</ul>' +
