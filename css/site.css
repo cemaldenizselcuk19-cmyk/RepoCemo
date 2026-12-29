@@ -36,3 +36,22 @@ site-footer .footer-links a { color: #bbb; font-size: 14px; text-decoration: non
 site-footer .footer-links a:hover { color: #ffc107; padding-left: 8px; }
 site-footer .social-links a { display: inline-block; margin-right: 16px; font-size: 18px; color: #fff; transition: all 0.3s ease; }
 site-footer .social-links a:hover { color: #ffc107; transform: translateY(-3px); }
+
+/* Cookie window */
+.cookie-window {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1050;
+    max-width: 560px; max-height: calc(100vh - 32px); overflow-y: auto; margin: 0 auto; padding: 20px;
+    font-family: 'Montserrat', sans-serif; font-size: 14px; line-height: 1.5;
+    color: #fff; background-color: #1a1a1a; border: 1px solid #ffc107; border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+.cookie-window [hidden], .cookie-window[hidden] { display: none; }
+.cookie-window h2 { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #fff; }
+.cookie-window p { margin: 0 0 14px; color: #ddd; }
+.cookie-window a { color: #ffc107; }
+.cookie-window label { display: block; margin-bottom: 8px; }
+.cookie-window .cookie-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Accept and refuse look the same on purpose, so that the choice is free */
+.cookie-window button { flex: 1 1 130px; padding: 10px 14px; font-weight: 700; color: #000; background-color: #ffc107; border: 1px solid #ffc107; border-radius: 50px; }
+.cookie-window button.cookie-plain { color: #fff; background-color: transparent; border-color: #888; }
+.cookie-window button:focus-visible, .cookie-window input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

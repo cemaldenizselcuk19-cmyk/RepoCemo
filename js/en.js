@@ -19,7 +19,35 @@ window.SITE_EN = {
     'footer.media': 'Media',
     'footer.distributor': 'Become a Distributor',
     'footer.contact': 'Contact Us',
+    'footer.cookies': 'Cookies',
+    'footer.cookie-settings': 'Cookie settings',
     'footer.copyright': '© 2026 444 MOTOR OILS. All rights reserved.',
+
+    // Cookie window (js/site.js)
+    'cookies.heading': 'Cookies',
+    'cookies.text': 'With your consent we use cookies from Google, to see how the site is used, and from Meta, to measure and show ads. You can change your choice at any time from the link at the bottom of the page.',
+    'cookies.more': 'Learn more',
+    'cookies.necessary': 'Necessary: keep your language and this choice',
+    'cookies.analytics': 'Statistics: Google Analytics',
+    'cookies.marketing': 'Marketing: Meta Pixel',
+    'cookies.accept': 'Accept all',
+    'cookies.refuse': 'Refuse',
+    'cookies.choose': 'Choose',
+    'cookies.save': 'Save my choice',
+
+    // cookies.html
+    'cookies-page.page-title': 'Cookies | 444 Bulgaria',
+    'cookies-page.intro': 'Cookies are small files that a site or its partner stores in your browser. The necessary ones are always used. All others are loaded only if you agree.',
+    'cookies-page.h-necessary': 'Necessary',
+    'cookies-page.p-necessary': 'We keep the language you chose (<code>website_lang</code>) and your cookie choice (<code>cookie_consent</code>) in your browser. The cookie choice is valid for one year, then we ask you again. This data is not sent to anyone.',
+    'cookies-page.h-analytics': 'Statistics: Google Analytics',
+    'cookies-page.p-analytics': 'Shows us how many people visit the site and which pages they view. Google sets cookies whose names start with <code>_ga</code>, for up to 2 years. More information: <a href="https://policies.google.com/privacy">Google privacy policy</a>.',
+    'cookies-page.h-marketing': 'Marketing: Meta Pixel',
+    'cookies-page.p-marketing': 'Helps us measure our ads on Facebook and Instagram and show them to people who visited the site. Meta sets cookies such as <code>_fbp</code> and <code>_fbc</code>, for up to 90 days. More information: <a href="https://www.facebook.com/privacy/policy/">Meta privacy policy</a>.',
+    'cookies-page.h-change': 'How to change your choice',
+    'cookies-page.p-change': 'Press the button below, or "Cookie settings" at the bottom of any page. When you withdraw your consent, we stop these services and delete their cookies on our site. You can also delete cookies in your browser settings.',
+    'cookies-page.h-contact': 'Questions',
+    'cookies-page.p-contact': 'Write to us at <a href="mailto:bulgaria@444.com.tr">bulgaria@444.com.tr</a> or call +359 87 713 85 01.',
 
     // Texts used on more than one page
     'common.home': 'Home',

@@ -1,6 +1,6 @@
 /*
  * Shared code for every page:
- *   1. Google Analytics and Meta Pixel
+ *   1. Cookie consent, and after it Google Analytics and Meta Pixel
  *   2. <site-header> and <site-footer>
  *   3. Language switch (Bulgarian is in the HTML, English is in js/en.js)
  *
@@ -12,21 +12,72 @@
     // ---------------------------------------------------------------- Settings
 
     var GA_ID = 'G-BKE66V4J4L';
-    var PIXEL_ID = '792966520565131';
+    var PIXEL_ID = '1738506217801028';
     var SHOP_URL = 'https://www.emag.bg/vendors/vendor/ignivmod?ref=seller-page-see-all-products';
     var PHONE = '+359 87 713 85 01';
     var EMAIL = 'bulgaria@444.com.tr';
     var LANG_KEY = 'website_lang';
 
+    // ----------------------------------------------------------------- Consent
+
+    /*
+     * Nothing from Google or Meta is loaded before the visitor agrees.
+     * The answer is kept for a year, then the visitor is asked again.
+     */
+    var CONSENT_KEY = 'cookie_consent';
+    var CONSENT_DAYS = 365;
+
+    function savedConsent() {
+        try {
+            var consent = JSON.parse(localStorage.getItem(CONSENT_KEY));
+            return consent && Date.now() - consent.date < CONSENT_DAYS * 864e5 ? consent : null;
+        } catch (e) { return null; }
+    }
+
+    function saveConsent(analytics, marketing) {
+        var before = activeConsent;
+        activeConsent = { analytics: analytics, marketing: marketing, date: Date.now() };
+        try { localStorage.setItem(CONSENT_KEY, JSON.stringify(activeConsent)); } catch (e) { /* storage is blocked */ }
+        // A script that is already running can only be stopped by a reload.
+        if (before && (before.analytics && !analytics || before.marketing && !marketing)) {
+            removeRefusedCookies(activeConsent);
+            location.reload();
+            return;
+        }
+        startTracking(activeConsent);
+    }
+
+    function removeRefusedCookies(consent) {
+        document.cookie.split('; ').forEach(function (cookie) {
+            var name = cookie.split('=')[0];
+            var refused = /^_(ga|gid|gat)/.test(name) && !(consent && consent.analytics) ||
+                /^_fb[pc]$/.test(name) && !(consent && consent.marketing);
+            if (!refused) return;
+            var expired = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            document.cookie = expired;
+            document.cookie = expired + '; domain=.' + location.hostname.replace(/^www\./, '');
+        });
+    }
+
     // ---------------------------------------------------------------- Tracking
 
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', GA_ID);
-    addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
+    var analyticsStarted = false;
+    var marketingStarted = false;
 
-    if (!window.fbq) {
+    function startTracking(consent) {
+        if (consent.analytics && !analyticsStarted) { analyticsStarted = true; startAnalytics(); }
+        if (consent.marketing && !marketingStarted) { marketingStarted = true; startPixel(); }
+    }
+
+    function startAnalytics() {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID);
+        addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
+    }
+
+    function startPixel() {
         var fbq = window.fbq = function () {
             if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
             else fbq.queue.push(arguments);
@@ -37,9 +88,13 @@
         fbq.version = '2.0';
         fbq.queue = [];
         addScript('https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', PIXEL_ID);
+        fbq('track', 'PageView');
     }
-    window.fbq('init', PIXEL_ID);
-    window.fbq('track', 'PageView');
+
+    var activeConsent = savedConsent();
+    removeRefusedCookies(activeConsent);
+    if (activeConsent) startTracking(activeConsent);
 
     function addScript(src, onload, onerror) {
         var script = document.createElement('script');
@@ -59,7 +114,8 @@
         'contact': 'contact',
         'start_selling': '',
         'media_and_events': '',
-        'Event_detail_1': ''
+        'Event_detail_1': '',
+        'cookies': ''
     };
 
     function activeMenuItem() {
@@ -130,6 +186,8 @@
                             '<li><a href="media_and_events.html" data-i18n="footer.media">Медиите за нас</a></li>' +
                             '<li><a href="start_selling.html" data-i18n="footer.distributor">Стани дистрибутор</a></li>' +
                             '<li><a href="contact.html" data-i18n="footer.contact">Свържете се с нас</a></li>' +
+                            '<li><a href="cookies.html" data-i18n="footer.cookies">Бисквитки</a></li>' +
+                            '<li><a href="#" data-cookie-settings data-i18n="footer.cookie-settings">Настройки за бисквитки</a></li>' +
                         '</ul>' +
                     '</div>' +
                     '<div class="col-md-4">' +
@@ -150,6 +208,66 @@
     }
     defineElement('site-header', HEADER);
     defineElement('site-footer', FOOTER);
+
+    // ----------------------------------------------------------- Cookie window
+
+    var COOKIE_WINDOW =
+        '<h2 data-i18n="cookies.heading">Бисквитки</h2>' +
+        '<p><span data-i18n="cookies.text">С ваше съгласие използваме бисквитки на Google, за да видим как се използва сайтът, и на Meta, ' +
+            'за да измерваме и показваме реклами. Можете да промените избора си по всяко време от връзката най-долу на страницата.</span> ' +
+            '<a href="cookies.html" data-i18n="cookies.more">Научете повече</a></p>' +
+        '<div class="cookie-options" hidden>' +
+            '<label><input type="checkbox" checked disabled> <span data-i18n="cookies.necessary">Необходими: пазят избрания език и този избор</span></label>' +
+            '<label><input type="checkbox" name="analytics"> <span data-i18n="cookies.analytics">Статистика: Google Analytics</span></label>' +
+            '<label><input type="checkbox" name="marketing"> <span data-i18n="cookies.marketing">Маркетинг: Meta Pixel</span></label>' +
+        '</div>' +
+        '<div class="cookie-buttons">' +
+            '<button type="button" data-cookies="accept" data-i18n="cookies.accept">Приемам всички</button>' +
+            '<button type="button" data-cookies="refuse" data-i18n="cookies.refuse">Отказвам</button>' +
+            '<button type="button" class="cookie-plain" data-cookies="choose" data-i18n="cookies.choose">Избор</button>' +
+            '<button type="button" class="cookie-plain" data-cookies="save" data-i18n="cookies.save" hidden>Запазване на избора</button>' +
+        '</div>';
+
+    var cookieWindow;
+
+    function buildCookieWindow() {
+        cookieWindow = document.createElement('section');
+        cookieWindow.className = 'cookie-window';
+        cookieWindow.setAttribute('role', 'region');
+        cookieWindow.setAttribute('aria-label', 'Cookies');
+        cookieWindow.hidden = !!activeConsent;
+        cookieWindow.innerHTML = COOKIE_WINDOW;
+        document.body.appendChild(cookieWindow);
+    }
+
+    function showCookieOptions() {
+        ['analytics', 'marketing'].forEach(function (name) {
+            cookieWindow.querySelector('[name=' + name + ']').checked = !!(activeConsent && activeConsent[name]);
+        });
+        cookieWindow.querySelector('.cookie-options').hidden = false;
+        cookieWindow.querySelector('[data-cookies=choose]').hidden = true;
+        cookieWindow.querySelector('[data-cookies=save]').hidden = false;
+    }
+
+    document.addEventListener('click', function (event) {
+        if (event.target.closest('[data-cookie-settings]')) {
+            event.preventDefault();
+            showCookieOptions();
+            cookieWindow.hidden = false;
+            cookieWindow.querySelector('[name=analytics]').focus();
+            return;
+        }
+        var button = event.target.closest('[data-cookies]');
+        if (!button) return;
+        var answer = button.getAttribute('data-cookies');
+        if (answer === 'choose') { showCookieOptions(); return; }
+        cookieWindow.hidden = true;
+        if (answer === 'save') {
+            saveConsent(cookieWindow.querySelector('[name=analytics]').checked, cookieWindow.querySelector('[name=marketing]').checked);
+        } else {
+            saveConsent(answer === 'accept', answer === 'accept');
+        }
+    });
 
     // ---------------------------------------------------------------- Language
 
@@ -204,6 +322,7 @@
     if (savedLanguage() === 'en') root.classList.add('lang-loading');
 
     document.addEventListener('DOMContentLoaded', function () {
+        buildCookieWindow();
         setLanguage(savedLanguage(), revealPage);
     });
 
