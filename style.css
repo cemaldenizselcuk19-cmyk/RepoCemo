@@ -133,110 +133,75 @@
     }
 }
 
-/* --- Yeni Ürünler Bölümü Stilleri --- */
+/* --- Sections below the boxes: dark, yellow, dark --- */
 
-.new-products {
-    margin-top:50px;
-    background-color: #f9f9f9; /* Hafif gri arka plan (veya bg-white kullan) */
-}
+.home-section { padding: 80px 0; text-align: center; }
+.home-section h1 { margin-bottom: 40px; font-size: clamp(1.5rem, 3.5vw, 2.3rem); font-weight: 800; color: #ffc107; }
+.home-section h2 { margin-bottom: 12px; font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
 
-/* Ürün Kartı Genel Ayarları */
-.product-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Kartın kendisi için yumuşak geçiş */
-    border-radius: 10px; /* Köşeleri yuvarlat */
-}
+.home-products { background-color: #0c0c0c; color: #fff; }
+.home-events { background-color: #1a1a1a; color: #fff; }
+.home-lead { margin-bottom: 40px; color: #bbb; }
 
-/* KARTIN KENDİSİNE HOVER: Hafifçe yukarı kalksın ve gölgesi artsın */
-.product-card:hover {
-    transform: translateY(-5px); /* Kartı 5px yukarı kaldırır */
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important; /* Gölgeyi belirginleştirir */
-}
-
-/* Resim Kapsayıcısı: Taşmaları gizlemek için kritik! */
-.product-img-wrapper {
-    position: relative;
-    border-top-left-radius: 10px; /* Kartın köşeleriyle uyumlu olsun */
-    border-top-right-radius: 10px;
-    background-color: #fff; /* Resim arkası beyaz kalsın */
-}
-
-/* RESME HOVER: Resmi hafifçe büyüt */
-.product-card .card-img-top {
-    transition: transform 0.5s ease; /* Büyüme hızı */
-}
-
-.product-card:hover .card-img-top {
-    transform: scale(1.3); /* Resmi %10 büyütür */
-}
-
-/* Kart Başlığı Font Ayarı */
-.card-title {
-    font-size: 16px;
-    letter-spacing: 0.5px;
-    margin-bottom: 5px;
-}
-.container {
+/* New products */
+.home-product {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 15px;
-}
-
-/* --- Basında Biz ve Etkinlikler Stilleri --- */
-
-/* Kapsayıcı Kart Ayarları */
-.event-card {
-    position: relative; /* İçindeki overlay'i konumlandırmak için */
-    overflow: hidden;   /* Resim büyüyünce dışarı taşmasın */
-    border-radius: 8px; /* Köşeleri hafifçe yuvarlat */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Hafif gölge */
-    cursor: pointer;
-}
-
-/* Kartın İçindeki Resim Ayarları */
-.event-card img {
-    width: 100%;
-    height: auto;
-    transition: transform 0.5s ease; /* Büyüme efekti süresi */
-}
-
-/* Kararma ve Yazı Katmanı (Overlay) */
-.event-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    flex-direction: column;
     height: 100%;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.home-product:hover {
+    color: #fff;
+    border-color: #ffc107;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(255, 193, 7, 0.2);
+}
+.home-product-img { display: flex; align-items: center; justify-content: center; height: 210px; padding: 16px; background-color: #fff; }
+.home-product-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.4s ease; }
+.home-product:hover img { transform: scale(1.1); }
+.home-product-text { padding: 18px 14px; border-top: 3px solid #ffc107; flex-grow: 1; }
+.home-product-text strong { display: block; margin-bottom: 8px; font-size: 15px; line-height: 1.35; }
+.home-product-text small { display: block; font-size: 13px; line-height: 1.45; color: #bbb; }
 
-    /* Kararma efekti: Siyah, %70 şeffaf arka plan */
-    background-color: rgba(0, 0, 0, 0.7);
-    color: #fff; /* Yazı rengi beyaz */
+/* Partner band */
+.home-partner { background: linear-gradient(120deg, #ffc107 0%, #ffd54f 50%, #ffb300 100%); color: #000; }
+.home-partner p { margin-bottom: 30px; font-size: 1.1rem; }
+.home-partner a {
+    display: inline-block;
+    padding: 15px 50px;
+    font-weight: 700;
+    color: #ffc107;
+    text-decoration: none;
+    background-color: #0c0c0c;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+.home-partner a:hover { transform: scale(1.06); }
 
-    padding: 20px;
-    text-align: center;
-
-    /* Varsayılan olarak gizli */
-    opacity: 0;
-    transition: opacity 0.4s ease; /* Belirme efekti süresi */
+/* Events: the name is always visible, phones have no hover */
+.home-event { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #333; border-radius: 12px; transition: border-color 0.3s ease; }
+.home-event:hover { border-color: #ffc107; }
+.home-event img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.home-event:hover img { transform: scale(1.07); }
+.home-event span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 40px 12px 12px;
+    font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
 }
 
-/* Konum Yazısı Font Ayarı */
-.event-location {
-    font-size: 1.1rem;
-    letter-spacing: 0.5px;
-    line-height: 1.4;
-}
+.home-product:focus-visible, .home-event:focus-visible, .home-partner a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-/* --- HOVER ETKİLERİ --- */
-
-/* 1. Üzerine gelince resmi hafifçe büyüt */
-.event-card:hover img {
-    transform: scale(1.1); /* %10 büyütme */
-}
-
-/* 2. Üzerine gelince kararma katmanını ve yazıyı göster */
-.event-card:hover .event-overlay {
-    opacity: 1; /* Görünür yap */
+@media (max-width: 768px) {
+    .home-section { padding: 55px 0; }
+    .home-product-img { height: 150px; }
 }
