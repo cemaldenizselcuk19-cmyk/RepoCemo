@@ -118,7 +118,7 @@
                         '<p class="small mt-2" data-i18n="footer.about">Нашата компания е собственик на марката и производител на продуктите 444. ' +
                             'С над 20-годишен опит в сектора, ние произвеждаме най-доброто за вашия двигател.</p>' +
                         '<div class="social-links">' +
-                            '<a href="https://www.facebook.com/profile.php?id=61578194187478" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>' +
+                            '<a href="https://www.facebook.com/profile.php?id=61598172360706" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>' +
                             '<a href="https://www.instagram.com/444bulgaria/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>' +
                         '</div>' +
                     '</div>' +
