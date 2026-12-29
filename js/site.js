@@ -1,6 +1,6 @@
 /*
  * Shared code for every page:
- *   1. Cookie consent, and after it Google Analytics and Meta Pixel
+ *   1. Cookie consent, and after it Google Analytics, Google Ads and Meta Pixel
  *   2. <site-header> and <site-footer>
  *   3. Language switch (Bulgarian is in the HTML, English is in js/en.js)
  *
@@ -12,6 +12,7 @@
     // ---------------------------------------------------------------- Settings
 
     var GA_ID = 'G-BKE66V4J4L';
+    var ADS_CONTAINER_ID = 'GTM-M6NZD93S'; // holds the Google Ads tag AW-18662770425
     var PIXEL_ID = '1738506217801028';
     var SHOP_URL = 'https://www.emag.bg/vendors/vendor/ignivmod?ref=seller-page-see-all-products';
     var PHONE = '+359 87 713 85 01';
@@ -23,8 +24,10 @@
     /*
      * Nothing from Google or Meta is loaded before the visitor agrees.
      * The answer is kept for a year, then the visitor is asked again.
+     * Change the number in the key when a new service is added, because an old
+     * answer does not cover it.
      */
-    var CONSENT_KEY = 'cookie_consent';
+    var CONSENT_KEY = 'cookie_consent_2';
     var CONSENT_DAYS = 365;
 
     function savedConsent() {
@@ -51,7 +54,7 @@
         document.cookie.split('; ').forEach(function (cookie) {
             var name = cookie.split('=')[0];
             var refused = /^_(ga|gid|gat)/.test(name) && !(consent && consent.analytics) ||
-                /^_fb[pc]$/.test(name) && !(consent && consent.marketing);
+                /^(_fb[pc]$|_gcl_)/.test(name) && !(consent && consent.marketing);
             if (!refused) return;
             var expired = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
             document.cookie = expired;
@@ -65,14 +68,31 @@
     var marketingStarted = false;
 
     function startTracking(consent) {
+        if (consent.analytics || consent.marketing) tellGoogleTheConsent(consent);
         if (consent.analytics && !analyticsStarted) { analyticsStarted = true; startAnalytics(); }
-        if (consent.marketing && !marketingStarted) { marketingStarted = true; startPixel(); }
+        if (consent.marketing && !marketingStarted) { marketingStarted = true; startAds(); startPixel(); }
+    }
+
+    // Google's tags read this before they set cookies or use data for ads.
+    function tellGoogleTheConsent(consent) {
+        var first = !window.gtag;
+        var ads = consent.marketing ? 'granted' : 'denied';
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', first ? 'default' : 'update', {
+            analytics_storage: consent.analytics ? 'granted' : 'denied',
+            ad_storage: ads,
+            ad_user_data: ads,
+            ad_personalization: ads
+        });
+        if (first) window.gtag('js', new Date());
+    }
+
+    function startAds() {
+        addScript('https://www.googletagmanager.com/gtm.js?id=' + ADS_CONTAINER_ID);
     }
 
     function startAnalytics() {
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
         window.gtag('config', GA_ID);
         addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
     }
@@ -215,13 +235,13 @@
 
     var COOKIE_WINDOW =
         '<h2 data-i18n="cookies.heading">Бисквитки</h2>' +
-        '<p><span data-i18n="cookies.text">С ваше съгласие използваме бисквитки на Google, за да видим как се използва сайтът, и на Meta, ' +
+        '<p><span data-i18n="cookies.text">С ваше съгласие използваме бисквитки на Google, за да видим как се използва сайтът, както и на Google и Meta, ' +
             'за да измерваме и показваме реклами. Можете да промените избора си по всяко време от връзката най-долу на страницата.</span> ' +
             '<a href="cookies.html" data-i18n="cookies.more">Научете повече</a></p>' +
         '<div class="cookie-options" hidden>' +
             '<label><input type="checkbox" checked disabled> <span data-i18n="cookies.necessary">Необходими: пазят избрания език и този избор</span></label>' +
             '<label><input type="checkbox" name="analytics"> <span data-i18n="cookies.analytics">Статистика: Google Analytics</span></label>' +
-            '<label><input type="checkbox" name="marketing"> <span data-i18n="cookies.marketing">Маркетинг: Meta Pixel</span></label>' +
+            '<label><input type="checkbox" name="marketing"> <span data-i18n="cookies.marketing">Маркетинг: Google Ads и Meta Pixel</span></label>' +
         '</div>' +
         '<div class="cookie-buttons">' +
             '<button type="button" data-cookies="accept" data-i18n="cookies.accept">Приемам всички</button>' +
