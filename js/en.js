@@ -19,6 +19,7 @@ window.SITE_EN = {
     'footer.media': 'Media',
     'footer.distributor': 'Become a Distributor',
     'footer.contact': 'Contact Us',
+    'footer.privacy': 'Privacy policy',
     'footer.cookies': 'Cookies',
     'footer.cookie-settings': 'Cookie settings',
     'footer.copyright': '© 2026 444 MOTOR OILS. All rights reserved.',
@@ -34,6 +35,31 @@ window.SITE_EN = {
     'cookies.refuse': 'Refuse',
     'cookies.choose': 'Choose',
     'cookies.save': 'Save my choice',
+
+    // privacy.html
+    'privacy-page.page-title': 'Privacy policy | 444 Bulgaria',
+    'privacy-page.intro': 'This policy explains what personal data we collect through 444automotive.com, why we use it and what rights you have.',
+    'privacy-page.h-who': 'Who is responsible for your data',
+    'privacy-page.p-who': 'IGNIVA Ltd. (ИГНИВА ЕООД), company number 208422692, VAT number BG208422692<br>Fondovi zhilishta district No. 30, entrance B, floor 1, apt. 5, 1233 Sofia, Bulgaria<br>Email: <a href="mailto:bulgaria@444.com.tr">bulgaria@444.com.tr</a><br>Phone: +359 87 713 85 01',
+    'privacy-page.h-form': 'When you send the distributor form',
+    'privacy-page.p-form': 'We receive your name, company, email, phone number and message. We use them to answer your request and to discuss a possible partnership. The legal basis is taking steps at your request before a contract (Article 6(1)(b) of Regulation (EU) 2016/679, GDPR) and, when you write on behalf of a company, our legitimate interest in answering business requests (point (f)). You are not obliged to give us this data, but without it we cannot answer you.',
+    'privacy-page.h-contact': 'When you write to us or call us',
+    'privacy-page.p-contact': 'We use the data you give us only to answer you. The legal basis is our legitimate interest in answering people who contact us (Article 6(1)(f) GDPR), or steps at your request before a contract (point (b)).',
+    'privacy-page.h-cookies': 'Statistics and advertising',
+    'privacy-page.p-cookies': 'Google Analytics and the Meta Pixel are loaded only with your consent (Article 6(1)(a) GDPR). They receive data about the visit, such as the IP address, the type of device and the pages viewed. You can withdraw your consent at any time, which does not affect the use of the data before that. Details are on the <a href="cookies.html">Cookies</a> page.',
+    'privacy-page.h-technical': 'Technical data',
+    'privacy-page.p-technical': 'To show the site, your browser connects to the servers of Vercel, which hosts the site, and of jsDelivr, Cloudflare and Google Fonts, which provide styles and fonts. They receive your IP address and browser data. The legal basis is our legitimate interest in a site that works safely and correctly (Article 6(1)(f) GDPR).',
+    'privacy-page.h-who-gets': 'Who else receives the data',
+    'privacy-page.p-who-gets': 'We do not sell your personal data. The form is sent through Web3Forms, a service of Web3Creative from India, which stores the requests and forwards them to us by email. It may also record your IP address, browser data and the time of sending. Our email provider and the companies named above also receive data. We may also give data to public authorities when the law requires it.',
+    'privacy-page.h-transfer': 'Data outside the European Union',
+    'privacy-page.p-transfer': 'Some of these providers process data outside the European Economic Area, including in the USA and India. The Web3Forms terms on data protection and transfers are in its <a href="https://web3forms.com/dpa">data processing agreement</a>. You can write to us for more information about the transfer of your data.',
+    'privacy-page.h-keep': 'How long we keep the data',
+    'privacy-page.p-keep': 'We keep requests and messages for as long as they are needed to answer you and continue the conversation, but no longer than 3 years. If we sign a contract, we keep its documents for the periods the law requires. How long cookies last is stated on the <a href="cookies.html">Cookies</a> page.',
+    'privacy-page.h-rights': 'Your rights',
+    'privacy-page.p-rights': 'You have the right to access your data and to have it corrected, erased, restricted or transferred. You can object to processing that is based on our legitimate interest, and withdraw a consent you gave. Write to us at <a href="mailto:bulgaria@444.com.tr">bulgaria@444.com.tr</a> and we will answer within one month. We do not make decisions about you by automated processing alone.',
+    'privacy-page.h-complaint': 'Complaints',
+    'privacy-page.p-complaint': 'If you believe we violate your rights, you can complain to the Bulgarian Commission for Personal Data Protection: 2 Prof. Tsvetan Lazarov Blvd., Sofia 1592, <a href="mailto:kzld@cpdp.bg">kzld@cpdp.bg</a>, <a href="https://www.cpdp.bg">www.cpdp.bg</a>.',
+    'privacy-page.updated': 'Last updated: 29 December 2026',
 
     // cookies.html
     'cookies-page.page-title': 'Cookies | 444 Bulgaria',
@@ -269,6 +295,7 @@ window.SITE_EN = {
     'start_selling.enter-your-name': 'Enter your name',
     'start_selling.company': 'Company',
     'start_selling.tell-us-about-your-region-and': 'Tell us about your region and business...',
+    'start_selling.privacy': 'We use this data only to answer your request. See our <a href="privacy.html">privacy policy</a>.',
     'start_selling.page-title': 'Become a 444 Distributor | Partnership',
 
     // media_and_events.html
