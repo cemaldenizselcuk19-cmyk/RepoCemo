@@ -14,6 +14,9 @@
     var GA_ID = 'G-BKE66V4J4L';
     var ADS_CONTAINER_ID = 'GTM-M6NZD93S'; // holds the Google Ads tag AW-18662770425
     var PIXEL_ID = '1738506217801028';
+    // Google Ads conversion actions, "account/label"
+    var ADS_FORM_SENT = 'AW-18662770425/i4B5CPGyy9gdEPmNjcNF';
+    var ADS_SHOP_CLICK = 'AW-18662770425/45sOCPi2y9gdEPmNjcNF';
     var SHOP_URL = 'https://www.emag.bg/vendors/vendor/ignivmod?ref=seller-page-see-all-products';
     var PHONE = '+359 87 713 85 01';
     var EMAIL = 'bulgaria@444.com.tr';
@@ -111,6 +114,23 @@
         fbq('init', PIXEL_ID);
         fbq('track', 'PageView');
     }
+
+    // The two results the ads are judged by. Nothing is sent without marketing consent.
+
+    // js/distributor-form.js sends this event once the form has reached us.
+    document.addEventListener('distributor-form-sent', function () {
+        if (!marketingStarted) return;
+        window.gtag('event', 'conversion', { send_to: ADS_FORM_SENT });
+        window.fbq('track', 'Lead');
+    });
+
+    // Every link to eMAG counts, including the ones in the header and footer.
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href*="//www.emag.bg/"]');
+        if (!link || !marketingStarted) return;
+        window.gtag('event', 'conversion', { send_to: ADS_SHOP_CLICK, transport_type: 'beacon' });
+        window.fbq('trackCustom', 'ShopClick');
+    });
 
     var activeConsent = savedConsent();
     removeRefusedCookies(activeConsent);

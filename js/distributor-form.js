@@ -28,6 +28,7 @@
             if (!result.success) throw new Error(result.message);
             form.reset();
             showStatus('sent');
+            document.dispatchEvent(new Event('distributor-form-sent'));
         }).catch(function () {
             showStatus('error');
         }).then(function () {
